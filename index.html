@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Tamhaus Partners is an operations firm for business owners who have outgrown the way they are working. Assessment, a plan in plain language, and hands-on build.">
+<link rel="canonical" href="https://tamhaus.co/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tamhaus Partners">
+<meta property="og:title" content="Tamhaus Partners">
+<meta property="og:description" content="Tamhaus Partners is an operations firm for business owners who have outgrown the way they are working. Assessment, a plan in plain language, and hands-on build.">
+<meta property="og:url" content="https://tamhaus.co/">
+<meta property="og:image" content="https://tamhaus.co/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tamhaus Partners">
+<meta name="twitter:description" content="Tamhaus Partners is an operations firm for business owners who have outgrown the way they are working. Assessment, a plan in plain language, and hands-on build.">
+<meta name="twitter:image" content="https://tamhaus.co/social.png">
+
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/favicon.png">
+
+<title>Tamhaus Partners</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&display=swap">
+
+<style>
+/* Layout: single-column editorial scroll. Wide quiet margins, one loud hero,
+   sand-coloured bands to mark the turns. Palette sampled from the Tamhaus
+   banner and wordmark artwork. */
+:root {
+  --ground:      #F5F4F0;   /* off-white page */
+  --band:        #E8E1D5;   /* warm sand */
+  --ink:         #1C1C1A;   /* charcoal */
+  --ink-soft:    #57544D;   /* warm grey, secondary text */
+  --rust:        #9E3A1E;   /* the dot in the wordmark */
+  --rule:        #D6D2C7;
+
+  --display: "Archivo Black", "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --text: "Archivo", "Helvetica Neue", Arial, sans-serif;
+
+  --gutter-l: max(1.5rem, env(safe-area-inset-left, 0px));
+  --gutter-r: max(1.5rem, env(safe-area-inset-right, 0px));
+  --measure: 60ch;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground:   #1F1D1A;
+    --band:     #272420;
+    --ink:      #F5F4F0;
+    --ink-soft: #8D887E;
+    --rust:     #D15A32;
+    --rule:     #3A3630;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground:   #1F1D1A;
+  --band:     #272420;
+  --ink:      #F5F4F0;
+  --ink-soft: #8D887E;
+  --rust:     #D15A32;
+  --rule:     #3A3630;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-left: var(--gutter-l);
+  padding-right: var(--gutter-r);
+}
+
+section { padding-block: clamp(4.5rem, 11vh, 8rem); }
+
+.band { background: var(--band); }
+
+/* ---------- masthead ---------- */
+.masthead {
+  padding-block: 1.75rem 0;
+}
+.masthead .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.mark { display: block; width: clamp(150px, 19vw, 215px); height: auto; }
+/* the wordmark artwork is charcoal ink; lift it on the dark ground */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .mark { filter: invert(1) brightness(1.08); }
+}
+:root[data-theme="dark"] .mark { filter: invert(1) brightness(1.08); }
+
+nav ul {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: clamp(1rem, 2.6vw, 2.1rem);
+}
+nav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  padding-block: .25rem;
+  border-bottom: 1px solid transparent;
+  transition: color .18s ease, border-color .18s ease;
+}
+nav a:hover, nav a:focus-visible { color: var(--ink); border-bottom-color: var(--rust); }
+
+/* ---------- hero ---------- */
+.hero { padding-block: clamp(3rem, 8vh, 6rem) clamp(4rem, 10vh, 7rem); }
+.hero .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, .5fr);
+  align-items: end;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 6.2vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+/* Archivo Black sets a square period; the wordmark's dot is round, so draw it */
+.dot {
+  display: inline-block;
+  width: .22em;
+  height: .22em;
+  margin-left: .06em;
+  border-radius: 50%;
+  background: var(--rust);
+  vertical-align: baseline;
+}
+.hero-answer {
+  font-size: clamp(1.25rem, 2.5vw, 1.9rem);
+  line-height: 1.3;
+  margin: clamp(1.1rem, 2.4vw, 1.6rem) 0 0;
+  max-width: 22ch;
+}
+.hero-sub {
+  color: var(--ink-soft);
+  font-size: .98rem;
+  margin: clamp(1.5rem, 3vw, 2.2rem) 0 0;
+  max-width: 40ch;
+}
+.tiger {
+  display: block;
+  width: 100%;
+  height: auto;
+  justify-self: end;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tiger { filter: invert(1) brightness(1.05); }
+}
+:root[data-theme="dark"] .tiger { filter: invert(1) brightness(1.05); }
+
+/* ---------- section furniture ---------- */
+.label {
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin: 0 0 clamp(1.5rem, 3vw, 2.25rem);
+}
+
+/* small terminal mark closing each section */
+.endmark {
+  display: block;
+  width: clamp(78px, 10vw, 112px);
+  height: auto;
+  margin: clamp(2.75rem, 5.5vw, 4rem) auto 0;
+  opacity: .42;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .endmark { filter: invert(1) brightness(1.05); }
+}
+:root[data-theme="dark"] .endmark { filter: invert(1) brightness(1.05); }
+.lede {
+  font-size: clamp(1.1rem, 1.9vw, 1.4rem);
+  line-height: 1.55;
+  max-width: var(--measure);
+  margin: 0;
+}
+.lede + .lede { margin-top: 1.4em; }
+.lede strong { font-weight: 600; }
+
+/* ---------- method ---------- */
+.method {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.75rem, 5.5vw, 4rem);
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+}
+.step h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.4rem, 2.5vw, 1.95rem);
+  line-height: 1.1;
+  margin: 0 0 .7rem;
+  letter-spacing: -.01em;
+}
+.step p { margin: 0; color: var(--ink-soft); font-size: 1.02rem; max-width: var(--measure); }
+.step { min-width: 0; }
+.step::before {
+  content: "";
+  display: block;
+  width: 54px;
+  height: 2px;
+  background: var(--ink);
+  margin-bottom: 1.15rem;
+}
+
+/* ---------- quote band ---------- */
+.quote { text-align: left; }
+.quote blockquote, .quote-answer {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 4.1vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -.015em;
+  max-width: 21ch;
+  text-wrap: balance;
+}
+.quote-answer { margin-top: 1.12em; }
+
+/* ---------- about ---------- */
+.closer {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 3.4vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -.015em;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+}
+
+/* ---------- contact ---------- */
+.contact h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2rem, 5.2vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  margin: 0 0 .75rem;
+}
+.contact .intro { color: var(--ink-soft); max-width: 46ch; margin: 0 0 clamp(2rem, 4vw, 2.75rem); }
+
+form { display: grid; gap: 1.35rem; max-width: 540px; }
+.field { display: grid; gap: .45rem; min-width: 0; }
+label { font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+input, textarea, select {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid var(--rule);
+  border-radius: 0;
+  padding: .55rem 0;
+  width: 100%;
+  min-width: 0;
+  transition: border-color .18s ease;
+}
+textarea { resize: vertical; min-height: 5.5rem; line-height: 1.55; }
+input:focus, textarea:focus, select:focus { outline: none; border-bottom-color: var(--rust); }
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
+
+.check { display: flex; align-items: flex-start; gap: .65rem; }
+.check input { width: 1rem; height: 1rem; flex: none; margin-top: .3rem; accent-color: var(--rust); }
+.check label { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: .92rem; color: var(--ink-soft); }
+
+button {
+  font: inherit;
+  font-weight: 600;
+  font-size: .95rem;
+  letter-spacing: .02em;
+  color: var(--ground);
+  background: var(--rust);
+  border: 0;
+  padding: .85rem 1.9rem;
+  cursor: pointer;
+  justify-self: start;
+  transition: opacity .18s ease;
+}
+button:hover { opacity: .88; }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.sent { margin: 0; font-size: 1.05rem; max-width: 42ch; }
+.sent strong { font-weight: 600; }
+
+/* ---------- footer ---------- */
+footer { border-top: 1px solid var(--rule); padding-block: 2.5rem 3.5rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; align-items: baseline; justify-content: space-between; }
+footer p { margin: 0; font-size: .9rem; color: var(--ink-soft); }
+footer a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rust); }
+footer a:hover { color: var(--rust); }
+.role { font-size: .78rem; letter-spacing: .09em; text-transform: uppercase; }
+
+/* ---------- narrow ---------- */
+@media (max-width: 560px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .tiger { max-width: 230px; justify-self: start; margin-top: .25rem; }
+  .hero-answer { max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+</style>
+
+<style>
+/* base reset — the artifact host normally supplies this */
+:root {
+  color-scheme: light;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+body { margin: 0; font-family: system-ui, sans-serif; font-size: 14px; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <img class="mark" src="wordmark.png" alt="Tamhaus Partners">
+    <nav>
+      <ul>
+        <li><a href="#problem">The problem</a></li>
+        <li><a href="#method">How I work</a></li>
+        <li><a href="#who">Who I help</a></li>
+        <li><a href="#start">Start here</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Most business owners are sucking air through a straw<span class="dot" aria-hidden="true"></span></h1>
+      <p class="hero-answer">I find the reason and fix it.</p>
+      <p class="hero-sub">Tamhaus Partners is an operations firm for business owners who&rsquo;ve outgrown the way they&rsquo;re working.</p>
+    </div>
+    <img class="tiger" src="tiger.png" alt="" width="900" height="562">
+  </div>
+</section>
+
+<section class="band" id="problem">
+  <div class="wrap">
+    <p class="label">The problem</p>
+    <p class="lede">You built your business around a real craft: Niche goods. Wellness retreats. Sound work. Instruments, tools, headstones, you name it.</p>
+    <p class="lede">Your craft isn&rsquo;t the problem; the problem is everything that makes it &ldquo;go.&rdquo;</p>
+    <p class="lede">Scheduling, invoicing, keeping track of who needs what &mdash; everything that lives in your head, three spreadsheets, and hundreds of texts.</p>
+    <p class="lede">The software and systems built for this industry were built for gyms and salons and galleries, so you improvise. The improvising is what&rsquo;s eating you.</p>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <p class="label">How I work</p>
+    <div class="method">
+      <div class="step">
+        <h3>I assess<span class="dot" aria-hidden="true"></span></h3>
+        <p>I uncover what&rsquo;s actually happening (which is usually not what you think is happening!). I assess where your time goes, your blocks, what breaks, and what only works when you&rsquo;re the one doing it.</p>
+      </div>
+      <div class="step">
+        <h3>I design<span class="dot" aria-hidden="true"></span></h3>
+        <p>A plan and a system that take tasks off your plate. In plain language, I tell you what gets built, in what order, which parts can wait, and which can&rsquo;t.</p>
+      </div>
+      <div class="step">
+        <h3>We build it<span class="dot" aria-hidden="true"></span></h3>
+        <p>I broker the right tech and the right people, and I stay until it runs without me. This is not a deck and a handshake.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band quote">
+  <div class="wrap">
+    <blockquote>You don&rsquo;t need to know what you need<span class="dot" aria-hidden="true"></span></blockquote>
+    <p class="quote-answer">That&rsquo;s my job<span class="dot" aria-hidden="true"></span></p>
+  </div>
+</section>
+
+<section id="who">
+  <div class="wrap">
+    <p class="label">Who I work with</p>
+    <p class="lede">Any business running lean on systems can use this. I specialize in wellness, sound most of all (practitioners, facilitators, and the people making and selling what they use), but my teams help any small business that needs efficient operations.</p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <p class="label">About</p>
+    <p class="lede">Before Tamhaus I spent years helping women build businesses after major life shifts: untangling what was actually happening, then teaching the practical skills to move. Same method, bigger machine.</p>
+    <p class="closer">Mother of six<span class="dot" aria-hidden="true"></span> Nothing scares me<span class="dot" aria-hidden="true"></span></p>
+    <img class="endmark" src="tiger.png" alt="" width="900" height="562">
+  </div>
+</section>
+
+<section class="band contact" id="start">
+  <div class="wrap">
+    <h2>Tell me what&rsquo;s tangled<span class="dot" aria-hidden="true"></span></h2>
+    <p class="intro">Six questions, about ninety seconds. I read every one myself, and you&rsquo;ll hear back from me rather than from a sequence.</p>
+
+    <form id="intake" novalidate>
+      <div class="field">
+        <label for="f-name">Your name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="f-business">What does your business do?</label>
+        <input id="f-business" name="business" type="text">
+      </div>
+      <div class="field">
+        <label for="f-stuck">What takes more of your week than it should?</label>
+        <textarea id="f-stuck" name="stuck" rows="3"></textarea>
+      </div>
+      <div class="field">
+        <label for="f-only">What only works because you&rsquo;re the one doing it?</label>
+        <textarea id="f-only" name="only" rows="3"></textarea>
+      </div>
+      <div class="field">
+        <label for="f-tried">What have you already tried?</label>
+        <textarea id="f-tried" name="tried" rows="3"></textarea>
+      </div>
+      <div class="check">
+        <input id="f-news" name="newsletter" type="checkbox">
+        <label for="f-news">Send me In the Deeps, Tamara&rsquo;s newsletter on why life feels the way it does and what to do about it.</label>
+      </div>
+      <button type="submit">Send it over</button>
+    </form>
+
+    <p class="sent" id="sent" hidden><strong>Got it.</strong> I&rsquo;ll read this properly and come back to you within two working days &mdash; usually sooner. If you&rsquo;d rather just talk, grab a time that suits you.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="role">Tamara Hawes Woods &middot; Operations for founders</p>
+    <p>Prefer email? <a href="mailto:tamara@tamhauspartners.com">tamara@tamhauspartners.com</a></p>
+  </div>
+</footer>
+
+<script>
+  var form = document.getElementById('intake');
+  var sent = document.getElementById('sent');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('f-name');
+    var email = document.getElementById('f-email');
+    if (!name.value.trim()) { name.focus(); return; }
+    if (!email.checkValidity()) { email.focus(); return; }
+    form.hidden = true;
+    sent.hidden = false;
+    sent.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+</script>
+
+</body>
+</html>
