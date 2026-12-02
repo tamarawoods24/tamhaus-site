@@ -18,7 +18,7 @@ const clean = (v, max = 4000) => String(v ?? "").trim().slice(0, max);
 /** Strip CR/LF so a submitted value can't inject extra mail headers. */
 const header = (v) => clean(v, 200).replace(/[\r\n]+/g, " ");
 
-function buildMessage(fields, newsletter) {
+function buildMessage(fields) {
   const from = header(fields.name) || "Someone";
   const replyTo = header(fields.email);
   const subject = `Tamhaus intake — ${from}`;
@@ -26,9 +26,7 @@ function buildMessage(fields, newsletter) {
   const body = QUESTIONS.map(([key, label]) => {
     const answer = clean(fields[key]) || "(left blank)";
     return `${label}\n${answer}`;
-  })
-    .concat(`In the Deeps opt-in\n${newsletter ? "Yes" : "No"}`)
-    .join("\n\n");
+  }).join("\n\n");
 
   const lines = [
     `From: Tamhaus site <${FROM}>`,
@@ -75,7 +73,7 @@ export default {
 
       try {
         await env.SEND_EMAIL.send(
-          new EmailMessage(FROM, TO, buildMessage(fields, fields.newsletter))
+          new EmailMessage(FROM, TO, buildMessage(fields))
         );
       } catch (err) {
         console.error("send failed", err?.message || err);
