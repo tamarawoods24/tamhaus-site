@@ -305,6 +305,9 @@ button {
 button:hover { opacity: .88; }
 button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
+.pot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.formerr { margin: 0; font-size: .95rem; color: var(--rust); max-width: 42ch; }
+button[disabled] { opacity: .55; cursor: default; }
 .sent { margin: 0; font-size: 1.05rem; max-width: 42ch; }
 .sent strong { font-weight: 600; }
 
@@ -454,7 +457,12 @@ img { max-width: 100%; }
         <input id="f-news" name="newsletter" type="checkbox">
         <label for="f-news">Send me In the Deeps, Tamara&rsquo;s newsletter on why life feels the way it does and what to do about it.</label>
       </div>
-      <button type="submit">Send it over</button>
+      <div class="pot" aria-hidden="true">
+        <label for="f-website">Website</label>
+        <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <button type="submit" id="send">Send it over</button>
+      <p class="formerr" id="formerr" role="alert" hidden></p>
     </form>
 
     <p class="sent" id="sent" hidden><strong>Got it.</strong> I&rsquo;ll read this properly and come back to you within two working days &mdash; usually sooner. If you&rsquo;d rather just talk, grab a time that suits you.</p>
@@ -471,15 +479,33 @@ img { max-width: 100%; }
 <script>
   var form = document.getElementById('intake');
   var sent = document.getElementById('sent');
-  form.addEventListener('submit', function (e) {
+  var err = document.getElementById('formerr');
+  var send = document.getElementById('send');
+
+  form.addEventListener('submit', async function (e) {
     e.preventDefault();
     var name = document.getElementById('f-name');
     var email = document.getElementById('f-email');
     if (!name.value.trim()) { name.focus(); return; }
     if (!email.checkValidity()) { email.focus(); return; }
-    form.hidden = true;
-    sent.hidden = false;
-    sent.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    err.hidden = true;
+    send.disabled = true;
+    send.textContent = 'Sending…';
+
+    try {
+      var res = await fetch('/submit', { method: 'POST', body: new FormData(form) });
+      var data = await res.json().catch(function () { return {}; });
+      if (!res.ok || !data.ok) throw new Error(data.error || 'That did not go through.');
+      form.hidden = true;
+      sent.hidden = false;
+      sent.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (e2) {
+      err.textContent = e2.message + ' You can email tamara@tamhauspartners.com instead.';
+      err.hidden = false;
+      send.disabled = false;
+      send.textContent = 'Send it over';
+    }
   });
 </script>
 
